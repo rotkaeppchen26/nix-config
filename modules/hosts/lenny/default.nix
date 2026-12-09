@@ -17,6 +17,7 @@
         home.derrix = {
           enable = true;
           admin = true;
+          homeManager.enable = true;
         };
 
         features.desktop = "kde";

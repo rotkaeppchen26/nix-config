@@ -40,7 +40,10 @@ Adding a new host is as simple as creating its respective folder in the `hosts` 
   - `username` needs to match the user in configuration.nix
   - `hostname` needs to match the name of the directory in hosts
 
-### Configuring after the fact
-You can enable home-manager for your host by adding the `enableHomeManager = true` flag as a param to your mkSystem call and adding a folder with default.nix to `home/<hostname>/default.nix`. Go wild from there.
+### Home Manager
+Home Manager runs as a NixOS module (`modules/home/default.nix`), with `useGlobalPkgs` and `useUserPackages`.
 
-Finally move configs from configuration.nix to modules as you see fit. I usually include them either in flake.nix directly or default.nix
+- Shared home modules live as `flake.homeModules.<name>` in `modules/home/*.nix` (e.g. `git.nix`).
+- A user picks its home modules via the `homeModules` argument of `_mkUser.nix` (see `derrix.nix`).
+- Enable it per host: `home.<user>.homeManager.enable = true;`.
+- Add host-only home config via `home.<user>.homeManager.modules = [ { ... } ];`.
