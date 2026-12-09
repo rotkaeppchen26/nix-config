@@ -106,15 +106,10 @@
         default = 7070;
         description = "Port of the yarr web UI.";
       };
-      repo = lib.mkOption {
-        type = lib.types.str;
-        default = "${config.home.homeDirectory}/nix-config";
-        description = "Path of the nix-config git checkout.";
-      };
       opmlFile = lib.mkOption {
         type = lib.types.str;
         default = "files/yarr/${config.home.username}.opml";
-        description = "OPML feed list, relative to the nix-config checkout.";
+        description = "OPML feed list, relative to features.rebuild.repo.";
       };
     };
 
@@ -123,7 +118,7 @@
 
       # out-of-store symlink, so exports write into the git checkout
       xdg.configFile."yarr/feeds.opml".source =
-        config.lib.file.mkOutOfStoreSymlink "${cfg.repo}/${cfg.opmlFile}";
+        config.lib.file.mkOutOfStoreSymlink "${config.features.rebuild.repo}/${cfg.opmlFile}";
 
       systemd.user.services.yarr = {
         Unit.Description = "yarr RSS reader";
