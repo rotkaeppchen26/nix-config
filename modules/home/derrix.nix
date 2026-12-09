@@ -5,7 +5,7 @@
     description = "derrix";
     packages = pkgs:
       with pkgs; [
-
+        liferea
       ];
     homeModules = with self.homeModules; [
       git
@@ -13,7 +13,7 @@
       liferea
       {
         programs.fish.enable = true;
-        features.nixConfig.makefileLink = true;
+        #features.nixConfig.makefileLink = true;
 
         # set enable = true to manage the liferea feed list from here
         features.liferea = {
