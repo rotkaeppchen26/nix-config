@@ -19,9 +19,11 @@
     homeModules = with self.homeModules; [
       git
       nix-config
+      yarr
       {
         programs.fish.enable = true;
         features.nixConfig.makefileLink = true;
+        features.yarr.enable = true;
       }
     ];
   };
