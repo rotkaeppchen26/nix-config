@@ -9,6 +9,7 @@
       qpwgraph
       edopro
       unstable.wowup-cf
+      krita
     ];
 
     ###

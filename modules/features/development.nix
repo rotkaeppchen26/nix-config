@@ -14,7 +14,7 @@
       environment.systemPackages = with pkgs; [
         # editors
         vim helix
-        vscode
+        #vscode
         msedit
         unstable.zed-editor-fhs
 
