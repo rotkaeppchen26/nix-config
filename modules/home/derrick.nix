@@ -19,6 +19,7 @@
       ];
     homeModules = with self.homeModules; [
       git
+      liferea
       {
         programs.fish.enable = true;
       }
