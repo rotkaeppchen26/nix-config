@@ -116,7 +116,9 @@
     config = lib.mkIf cfg.enable {
       home.packages = [ pkgs.yarr export ];
 
-      xdg.configFile."yarr/feeds.opml".source = config.features.nixConfig.link cfg.opmlFile;
+      # out-of-store symlink, so exports write into the git checkout
+      xdg.configFile."yarr/feeds.opml".source =
+        config.lib.file.mkOutOfStoreSymlink "${config.features.nixConfig.path}/${cfg.opmlFile}";
 
       systemd.user.services.yarr = {
         Unit.Description = "yarr RSS reader";
