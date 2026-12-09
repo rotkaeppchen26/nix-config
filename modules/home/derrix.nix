@@ -9,8 +9,10 @@
       ];
     homeModules = with self.homeModules; [
       git
+      nix-config
       {
         programs.fish.enable = true;
+        features.nixConfig.makefileLink = true;
       }
     ];
   };
