@@ -18,11 +18,11 @@
       ];
     homeModules = with self.homeModules; [
       git
-      nix-config
+      rebuild
       yarr
       {
         programs.fish.enable = true;
-        features.nixConfig.makefileLink = true;
+        features.rebuild.enable = true;
         features.yarr.enable = true;
       }
     ];

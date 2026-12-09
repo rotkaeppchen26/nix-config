@@ -1,32 +1,28 @@
-# Resolve the repo through symlinks, so ~/Makefile works from any directory
-FLAKE_DIR := $(patsubst %/,%,$(dir $(realpath $(lastword $(MAKEFILE_LIST)))))
-
 # Define the function:
 # $(1) = host
-# $(2) = commit message (if provided)
-# $(3) = local flag (if "true", skips commit)
+# $(2) = commit message (if provided, commit after the rebuild)
 define rebuild_and_commit
-	sudo nixos-rebuild switch --flake "$(FLAKE_DIR)#$(1)"
-	@if [ "$(3)" != "true" ]; then \
-		git -C "$(FLAKE_DIR)" add -A && \
-		git -C "$(FLAKE_DIR)" commit -m "$(if $(2),$(2),nixos-rebuild: updated $(1))"; \
+	sudo nixos-rebuild switch --flake ./#$(1)
+	@if [ -n "$(2)" ]; then \
+		git add . && \
+		git commit -m "$(2)"; \
 	else \
-		echo "Skipping git commit (local=true)."; \
+		echo "Skipping git commit (no msg)."; \
 	fi
 endef
 
 HOSTS := lenny holly
 
-# Allow passing a message via 'msg' and skipping via 'local=true'
-# Example: make lenny msg="update flake" local=true
+# Build only by default; pass 'msg' to commit
+# Example: make lenny msg="update flake"
 $(HOSTS):
-	@$(call rebuild_and_commit,$@,$(msg),$(local))
+	@$(call rebuild_and_commit,$@,$(msg))
 
 .PHONY: $(HOSTS)
 
 .PHONY: update
 update:
-	nix flake update --flake "$(FLAKE_DIR)"
+	nix flake update
 
 .PHONY: clean
 clean:
