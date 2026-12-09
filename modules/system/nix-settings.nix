@@ -12,7 +12,7 @@
         };
       })
       (final: _prev: {
-        deprecated = import inputs.nixpkgs-deprecated {
+        "2511" = import inputs.nixpkgs-2511 {
           inherit (final.stdenv.hostPlatform) system;
           config.allowUnfree = true;
         };

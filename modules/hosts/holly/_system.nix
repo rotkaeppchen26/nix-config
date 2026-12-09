@@ -74,7 +74,7 @@
 
     lutris mangohud steam-devices-udev-rules
     mesen
-    pcsx2 dolphin-emu desmume ppsspp rpcs3 yabause azahar ryubing deprecated.duckstation melonds mgba
+    pcsx2 dolphin-emu desmume ppsspp rpcs3 yabause azahar ryubing pkgs."2511".duckstation melonds mgba
     deluge
     zerotierone parsec-bin moonlight-qt
     element-desktop
