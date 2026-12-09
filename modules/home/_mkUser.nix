@@ -37,7 +37,7 @@ in {
       inherit description;
       isNormalUser = true;
       extraGroups =
-        ["networkManager"]
+        ["networkmanager"]
         ++ groups
         ++ lib.optional cfg.admin "wheel";
         #++ lib.optional cfg.features.services.docker.enable "docker";

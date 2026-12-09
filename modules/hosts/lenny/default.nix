@@ -8,7 +8,6 @@
     modules = with self.nixosModules; [
       system features home hostConfiguration
       ./_hardware-configuration.nix
-      ./_shell.nix
       inputs.nixos-hardware.nixosModules.lenovo-legion-16iah7h
       {
         networking.hostName = "lenny";
@@ -21,6 +20,11 @@
         };
 
         features.desktop = "kde";
+
+        features.shell = {
+          enable = true;
+          users = [ "derrix" ];
+        };
 
         features.hardware.kone-aimo.enable = true;
 

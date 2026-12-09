@@ -11,6 +11,12 @@
           config.allowUnfree = true;
         };
       })
+      (final: _prev: {
+        deprecated = import inputs.nixpkgs-deprecated {
+          inherit (final.stdenv.hostPlatform) system;
+          config.allowUnfree = true;
+        };
+      })
     ];
 
     nix.gc = {
