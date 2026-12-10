@@ -34,6 +34,7 @@
             enable = true;
             cardgames = true;
           };
+          graphics.enable = true;
           media.enable = true;
         };
 

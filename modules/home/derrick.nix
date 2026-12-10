@@ -5,7 +5,6 @@
     description = "derrick";
     packages = pkgs:
       with pkgs; [
-        krita
       ];
     homeModules = with self.homeModules; [
       git

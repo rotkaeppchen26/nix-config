@@ -43,6 +43,7 @@
               "saturn"
             ];
           };
+          graphics.enable = true;
           media = {
             enable = true;
             music = true;
