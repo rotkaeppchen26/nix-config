@@ -5,9 +5,6 @@
     description = "derrick";
     packages = pkgs:
       with pkgs; [
-        protonplus
-        edopro
-        forge-mtg
         krita
         abcde
         sound-juicer

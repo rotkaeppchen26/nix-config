@@ -26,7 +26,10 @@
         };
 
         features.apps = {
-          gaming.enable = true;
+          gaming = {
+            enable = true;
+            cardgames = true;
+          };
           media.enable = true;
         };
 

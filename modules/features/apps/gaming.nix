@@ -13,6 +13,7 @@
   in {
     options.features.apps.gaming = {
       enable = lib.mkEnableOption "gaming launchers and tooling";
+      cardgames = sub "card game clients (edopro, forge-mtg)" false;
     };
 
     config = lib.mkIf cfg.enable {
@@ -26,21 +27,20 @@
 
       environment.systemPackages = with pkgs; [
         gamescope
-        # protonplus
-        # protonup-qt
         vulkan-tools
-        # Emulators
-        # ppsspp
-        # pcsx2
-        # dolphin-emu
-        # mgba
-        # mesen
+        mangohud
+
+        # proton tooling
+        protonplus
+        protontricks
 
         # Installers & Launchers
         unstable.umu-launcher
         faugus-launcher
-        #lutris
         heroic
+      ] ++ lib.optionals cfg.cardgames [
+        edopro
+        forge-mtg
       ];
 
     };

@@ -56,7 +56,6 @@
     discord vesktop
     ffmpeg
 
-    mangohud
     mesen
     pcsx2 dolphin-emu desmume ppsspp rpcs3 yabause azahar ryubing pkgs."2511".duckstation melonds mgba
     deluge
@@ -66,7 +65,6 @@
 
     figlet lolcat
 
-    protontricks
     android-tools scrcpy
   ];
 }

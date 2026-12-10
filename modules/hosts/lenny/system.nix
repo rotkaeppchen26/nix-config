@@ -3,7 +3,6 @@
   flake.nixosModules.hostConfiguration = {config, pkgs, ...}: {
     # Normal nix code within module, add git to systemPackages
     environment.systemPackages = with pkgs; [
-      edopro
       unstable.wowup-cf
       krita
     ];
