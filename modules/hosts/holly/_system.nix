@@ -40,13 +40,6 @@
     game-devices-udev-rules
   ];
 
-  services.sunshine = {
-    enable = true;
-    autoStart = false;
-    openFirewall = true;
-    capSysAdmin = true;
-  };
-
   services.zerotierone = {
     enable = true;
   };
@@ -54,7 +47,6 @@
   environment.systemPackages = with pkgs; [
 
     deluge
-    parsec-bin moonlight-qt
 
     figlet lolcat
 

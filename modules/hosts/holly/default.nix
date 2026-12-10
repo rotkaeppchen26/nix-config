@@ -44,6 +44,10 @@
             ];
           };
           graphics.enable = true;
+          streaming = {
+            enable = true;
+            host.enable = true;
+          };
           media = {
             enable = true;
             music = true;
