@@ -62,6 +62,7 @@
         features.services = {
           flatpak.enable = true;
           zerotier.enable = true;
+          nix-ld.enable = true;
         };
       }
     ];

@@ -44,6 +44,7 @@
           podman.enable = true;
           appimage.enable = true;
           flatpak.enable = true;
+          nix-ld.enable = true;
         };
 
       }
