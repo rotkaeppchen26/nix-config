@@ -37,13 +37,32 @@
       order by grp, k1 collate nocase, k2, k3, k4 collate nocase, k5;
     '';
 
+    # report a broken feeds.opml link on stderr (journal) and as a desktop notification
+    checkLink = ''
+      problem=""
+      if [ ! -L "$out" ]; then
+        problem="$out is not a symlink into the nix-config checkout"
+      elif [ ! -d "$(dirname "$(readlink "$out")")" ]; then
+        problem="$out points to $(readlink "$out"), but that folder does not exist; check features.rebuild.repo"
+      fi
+      report() {
+        echo "yarr: $1" >&2
+        notify-send -u critical -a yarr "yarr feed list" "$1" 2>/dev/null || true
+      }
+    '';
+
     export = pkgs.writeShellApplication {
       name = "yarr-opml-export";
-      runtimeInputs = with pkgs; [ sqlite coreutils diffutils gnugrep ];
+      runtimeInputs = with pkgs; [ sqlite coreutils diffutils gnugrep libnotify ];
       text = ''
         db=${lib.escapeShellArg db}
         out=${lib.escapeShellArg opml}
         [ -f "$db" ] || exit 0
+        ${checkLink}
+        if [ -n "$problem" ]; then
+          report "export failed: $problem"
+          exit 1
+        fi
 
         # collect a burst of writes into one export
         sleep 5
@@ -76,9 +95,14 @@
 
     seed = pkgs.writeShellApplication {
       name = "yarr-opml-seed";
-      runtimeInputs = with pkgs; [ sqlite curl coreutils gnugrep ];
+      runtimeInputs = with pkgs; [ sqlite curl coreutils gnugrep libnotify ];
       text = ''
         out=${lib.escapeShellArg opml}
+        ${checkLink}
+        if [ -n "$problem" ]; then
+          report "no restore: $problem"
+          exit 0
+        fi
         grep -q xmlUrl "$out" 2>/dev/null || exit 0
 
         for _ in $(seq 50); do
@@ -119,6 +143,15 @@
       # out-of-store symlink, so exports write into the git checkout
       xdg.configFile."yarr/feeds.opml".source =
         config.lib.file.mkOutOfStoreSymlink "${config.features.rebuild.repo}/${cfg.opmlFile}";
+
+      home.activation.yarrFeedlistCheck = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+        target=${lib.escapeShellArg "${config.features.rebuild.repo}/${cfg.opmlFile}"}
+        if [ ! -d "$(dirname "$target")" ]; then
+          warnEcho "yarr: $(dirname "$target") does not exist; feed export and restore are off. Check features.rebuild.repo."
+        elif [ ! -f "$target" ]; then
+          warnEcho "yarr: $target does not exist yet; the first export creates it."
+        fi
+      '';
 
       systemd.user.services.yarr = {
         Unit.Description = "yarr RSS reader";
