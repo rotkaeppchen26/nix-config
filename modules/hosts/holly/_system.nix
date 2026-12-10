@@ -40,10 +40,6 @@
     game-devices-udev-rules
   ];
 
-  services.zerotierone = {
-    enable = true;
-  };
-
   environment.systemPackages = with pkgs; [
 
     deluge

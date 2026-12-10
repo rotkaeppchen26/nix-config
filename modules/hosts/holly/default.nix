@@ -56,7 +56,10 @@
 
         features.development.enable = true;
 
-        features.services.flatpak.enable = true;
+        features.services = {
+          flatpak.enable = true;
+          zerotier.enable = true;
+        };
       }
     ];
   };
