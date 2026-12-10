@@ -9,6 +9,7 @@
       ];
     homeModules = with self.homeModules; [
       git
+      shell
       rebuild
       yarr
       {

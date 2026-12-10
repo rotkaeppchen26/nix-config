@@ -1,9 +1,44 @@
 { ... }:
 {
   flake.homeModules.git = {
-    programs.fish.shellAliases = {
-      gip = "git pull";
-      gus = "git status";
+    programs.fish = {
+      shellAliases = {
+        giff = "git diff";
+        gip = "git pull";
+        gus = "git status";
+        gf = "forgit";
+      };
+
+      functions = {
+        gipz = ''
+          git pull
+          zeditor .
+        '';
+
+        forgit = {
+          description = "Applies git command to all repos in CWD";
+          body = builtins.readFile ./git/forgit.fish;
+        };
+      };
+    };
+
+    programs.nushell = {
+      shellAliases = {
+        giff = "git diff";
+        gip = "git pull";
+        gus = "git status";
+        gf = "forgit";
+      };
+
+      # home-manager writes extraConfig above the aliases, so `gf` can use the forgit def
+      extraConfig = ''
+        # git pull, then open the repo in Zed
+        def gipz [] {
+          git pull
+          zeditor .
+        }
+
+      '' + builtins.readFile ./git/forgit.nu;
     };
 
     programs.git = {
