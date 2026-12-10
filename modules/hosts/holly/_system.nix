@@ -53,7 +53,6 @@
 
   environment.systemPackages = with pkgs; [
     discord vesktop
-    ffmpeg
 
     deluge
     parsec-bin moonlight-qt

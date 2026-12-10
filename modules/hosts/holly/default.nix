@@ -38,7 +38,10 @@
               "saturn"
             ];
           };
-          media.enable = true;
+          media = {
+            enable = true;
+            music = true;
+          };
         };
 
         features.development.enable = true;

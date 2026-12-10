@@ -6,11 +6,6 @@
     packages = pkgs:
       with pkgs; [
         krita
-        abcde
-        sound-juicer
-        kid3
-        picard
-        rhythmbox
       ];
     homeModules = with self.homeModules; [
       git
