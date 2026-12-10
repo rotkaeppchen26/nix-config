@@ -34,6 +34,7 @@
           gaming = {
             enable = true;
             cardgames = true;
+            rpgmaker.enable = true;
             emulators.devices = [
               "nes" "snes"
               "gb" "gbc" "gba"

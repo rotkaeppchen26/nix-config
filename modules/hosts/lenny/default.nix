@@ -33,6 +33,7 @@
           gaming = {
             enable = true;
             cardgames = true;
+            rpgmaker.enable = true;
           };
           graphics.enable = true;
           media.enable = true;
