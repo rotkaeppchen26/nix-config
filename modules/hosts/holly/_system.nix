@@ -52,12 +52,9 @@
   };
 
   environment.systemPackages = with pkgs; [
-    discord vesktop
 
     deluge
     parsec-bin moonlight-qt
-    element-desktop
-    tutanota-desktop
 
     figlet lolcat
 

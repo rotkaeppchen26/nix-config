@@ -26,6 +26,11 @@
         };
 
         features.apps = {
+          communication.apps = [
+            "discord" "discord-canary" "vesktop"
+            "element"
+            "thunderbird" "tutanota"
+          ];
           gaming = {
             enable = true;
             cardgames = true;
