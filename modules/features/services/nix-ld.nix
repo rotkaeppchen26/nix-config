@@ -4,13 +4,32 @@
     lib, config, pkgs, ...
   }: let
     cfg = config.features.services.nix-ld;
+
+    # GStreamer finds plugins through GST_PLUGIN_SYSTEM_PATH_1_0, not through the nix-ld library path
+    gst-run = pkgs.writeShellApplication {
+      name = "gst-run";
+      text = ''
+        if [ $# -eq 0 ]; then
+          echo "usage: gst-run <program> [args...]" >&2
+          exit 1
+        fi
+        plugins=/run/current-system/sw/share/nix-ld/lib/gstreamer-1.0
+        export GST_PLUGIN_SYSTEM_PATH_1_0="$plugins''${GST_PLUGIN_SYSTEM_PATH_1_0:+:$GST_PLUGIN_SYSTEM_PATH_1_0}"
+        # own registry, so native apps keep their plugin cache
+        export GST_REGISTRY_1_0="''${XDG_CACHE_HOME:-$HOME/.cache}/gstreamer-1.0/gst-run-registry.x86_64.bin"
+        exec "$@"
+      '';
+    };
   in {
     options.features.services.nix-ld = {
-      enable = lib.mkEnableOption "nix-ld, to run unpatched binaries (Unity, RPG Maker, Electron, editor-downloaded tools)";
+      enable = lib.mkEnableOption "nix-ld, to run unpatched binaries (Unity, RPG Maker, Electron, editor-downloaded tools), and gst-run";
     };
 
     config = lib.mkIf cfg.enable {
       programs.nix-ld.enable = true;
+
+      # gst-run <program>: start an unpatched program with the nix-ld GStreamer plugins
+      environment.systemPackages = [ gst-run ];
 
       # nix-ld already adds zlib, zstd, libstdc++/libgcc (stdenv.cc.cc), curl, openssl, attr, libssh,
       # bzip2, libxml2, acl, libsodium, util-linux, xz and systemd (libudev.so.1); glibc comes with ld.so.
