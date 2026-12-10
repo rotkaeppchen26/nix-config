@@ -18,7 +18,7 @@
     config = lib.mkIf cfg.enable {
 
       environment.systemPackages = with pkgs; [
-        plex-htpc plex-desktop
+        plex-htpc
         haruna
       ];
 

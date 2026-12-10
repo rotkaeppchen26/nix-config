@@ -9,7 +9,6 @@
       services.desktopManager.plasma6.enable = true;
 
       environment.systemPackages = with pkgs; [
-        kdePackages.dolphin
         kdePackages.yakuake
         kdePackages.filelight
       ];

@@ -4,7 +4,6 @@
     # Normal nix code within module, add git to systemPackages
     environment.systemPackages = with pkgs; [
       lshw  # hardware listener
-      stow  # symlink farm
       p7zip
       qpwgraph
       edopro

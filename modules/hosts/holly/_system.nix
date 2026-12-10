@@ -29,8 +29,6 @@
   services.printing.enable = true;
 
   xdg.portal = {
-    enable = true;
-    xdgOpenUsePortal = true;
     extraPortals = [
       pkgs.xdg-desktop-portal-gtk
     ];
@@ -46,13 +44,6 @@
     dolphin-emu
     game-devices-udev-rules
   ];
-
-  services.udev.extraRules = ''
-    # Wii U GameCube Adapter
-    # Nintendo Wii U GameCube Adapter
-    # KERNEL=="hidraw*", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="057e", ATTRS{idProduct}=="0337", MODE="0666", GROUP="users"
-    SUBSYSTEM=="usb", ATTR{idVendor}=="057e", ATTR{idProduct}=="0337", MODE="0666", ENV{ID_SEAT}="ignore", ENV{UDEV_DISABLE_SEAT_RULES}="1", ENV{UDISKS_IGNORE}="1"
-  '';
 
   services.sunshine = {
     enable = true;
@@ -72,11 +63,11 @@
     discord vesktop
     qpwgraph ffmpeg
 
-    lutris mangohud steam-devices-udev-rules
+    mangohud
     mesen
     pcsx2 dolphin-emu desmume ppsspp rpcs3 yabause azahar ryubing pkgs."2511".duckstation melonds mgba
     deluge
-    zerotierone parsec-bin moonlight-qt
+    parsec-bin moonlight-qt
     element-desktop
     tutanota-desktop
 

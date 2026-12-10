@@ -13,7 +13,7 @@
 
       environment.systemPackages = with pkgs; [
         # editors
-        vim helix
+        helix
         #vscode
         msedit
         unstable.zed-editor-fhs
@@ -30,7 +30,6 @@
 
         # lsp
         nixd
-        nil
         rust-analyzer
 
       ];

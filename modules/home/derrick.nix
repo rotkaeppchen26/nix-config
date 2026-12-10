@@ -8,12 +8,11 @@
         protonplus
         edopro
         forge-mtg
-        gimp krita
+        krita
         abcde
         sound-juicer
         kid3
         picard
-        pavucontrol
         rhythmbox
       ];
     homeModules = with self.homeModules; [
