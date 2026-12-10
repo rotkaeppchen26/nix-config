@@ -19,6 +19,14 @@
 
         cls = "clear && pwd && ls $argv";
       };
+
+      plugins = [
+        # auto-close brackets and quotes
+        {
+          name = "autopair";
+          src = pkgs.fishPlugins.autopair.src;
+        }
+      ];
     };
 
     # nushell keeps its own structured ls; fish, starship and zoxide are set up system-wide
