@@ -8,6 +8,12 @@
       thunderbird
       obsidian
       discord-canary
+
+      # cli tools
+      lshw  # hardware listener
+      ncdu
+      p7zip
+      unrar
     ];
 
   };

@@ -1,6 +1,6 @@
 {...}:
 {
-  flake.nixosModules.audio = {...}: {
+  flake.nixosModules.audio = {pkgs, ...}: {
     services.pulseaudio.enable = false;
     security.rtkit.enable = true;
     services.pipewire = {
@@ -10,5 +10,8 @@
       pulse.enable = true;
       jack.enable = true;
     };
+
+    # pipewire patchbay
+    environment.systemPackages = [ pkgs.qpwgraph ];
   };
 }

@@ -19,10 +19,6 @@
     fsType = "ext4";
   };
 
-  fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
-  ];
-
   services.xserver.videoDrivers = [ "amdgpu" ];
 
   # Enable CUPS to print documents.
@@ -56,12 +52,9 @@
     enable = true;
   };
 
-  programs.partition-manager.enable = true;
-
   environment.systemPackages = with pkgs; [
-    lshw ncdu unrar
     discord vesktop
-    qpwgraph ffmpeg
+    ffmpeg
 
     mangohud
     mesen

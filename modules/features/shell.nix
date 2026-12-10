@@ -24,6 +24,9 @@
         flags = [ "--cmd cd" ];
       };
 
+      # starship uses nerd font symbols
+      fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+
       # enable direnv for easier dev shells
       programs.direnv.enable = true;
     };
