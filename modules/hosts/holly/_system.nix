@@ -1,6 +1,23 @@
 { pkgs, ... }:
 
 {
+  ###
+  # PACKAGES
+  ###
+
+  environment.systemPackages = with pkgs; [
+    deluge
+    figlet lolcat
+  ];
+
+  services.udev.packages = with pkgs; [
+    game-devices-udev-rules
+  ];
+
+  ###
+  # HARDWARE CONFIG
+  ###
+
   hardware.graphics.enable = true;
   hardware.graphics.enable32Bit = true;
 
@@ -34,14 +51,4 @@
       };
     };
   };
-
-  #  rules
-  services.udev.packages = with pkgs; [
-    game-devices-udev-rules
-  ];
-
-  environment.systemPackages = with pkgs; [
-    deluge
-    figlet lolcat
-  ];
 }

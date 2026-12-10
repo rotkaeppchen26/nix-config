@@ -6,8 +6,9 @@
 
   flake.nixosConfigurations.lenny = inputs.nixpkgs.lib.nixosSystem {
     modules = with self.nixosModules; [
-      system features home hostConfiguration
+      system features home
       ./_hardware-configuration.nix
+      ./_system.nix
       inputs.nixos-hardware.nixosModules.lenovo-legion-16iah7h
       {
         networking.hostName = "lenny";
@@ -32,7 +33,7 @@
           communication.apps = [ "discord-canary" "thunderbird" ];
           gaming = {
             enable = true;
-            cardgames = true;
+            cardgames = false;
             rpgmaker.enable = true;
           };
           graphics.enable = true;
