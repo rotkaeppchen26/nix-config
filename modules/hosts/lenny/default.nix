@@ -30,7 +30,7 @@
         features.hardware.kone-aimo.enable = true;
 
         features.apps = {
-          communication.apps = [ "discord-canary" "thunderbird" ];
+          communication.apps = [ "discord" "thunderbird" ];
           gaming = {
             enable = true;
             cardgames = false;

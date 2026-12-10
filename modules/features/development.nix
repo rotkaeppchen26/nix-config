@@ -12,6 +12,8 @@
 
     config = lib.mkIf cfg.enable {
 
+        programs.devenv.enable = true;
+
       environment.systemPackages = with pkgs; [
         # editors
         helix

@@ -31,7 +31,7 @@
         mangohud
 
         # proton tooling
-        protonplus
+        protonup-qt
         protontricks
 
         # Installers & Launchers
