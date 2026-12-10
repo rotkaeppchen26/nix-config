@@ -7,6 +7,7 @@
   in {
     options.features.development = {
       enable = lib.mkEnableOption "development stuff";
+      android = lib.mkEnableOption "Android device tools (adb, fastboot, scrcpy)";
     };
 
     config = lib.mkIf cfg.enable {
@@ -32,6 +33,9 @@
         nixd
         rust-analyzer
 
+      ] ++ lib.optionals cfg.android [
+        android-tools
+        scrcpy
       ];
 
     };

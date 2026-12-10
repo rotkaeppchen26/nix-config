@@ -41,11 +41,7 @@
   ];
 
   environment.systemPackages = with pkgs; [
-
     deluge
-
     figlet lolcat
-
-    android-tools scrcpy
   ];
 }

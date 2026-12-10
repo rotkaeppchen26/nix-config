@@ -54,7 +54,10 @@
           };
         };
 
-        features.development.enable = true;
+        features.development = {
+          enable = true;
+          android = true;
+        };
 
         features.services = {
           flatpak.enable = true;
