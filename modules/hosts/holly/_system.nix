@@ -37,7 +37,6 @@
 
   #  rules
   services.udev.packages = with pkgs; [
-    dolphin-emu
     game-devices-udev-rules
   ];
 
@@ -56,8 +55,6 @@
     discord vesktop
     ffmpeg
 
-    mesen
-    pcsx2 dolphin-emu desmume ppsspp rpcs3 yabause azahar ryubing pkgs."2511".duckstation melonds mgba
     deluge
     parsec-bin moonlight-qt
     element-desktop

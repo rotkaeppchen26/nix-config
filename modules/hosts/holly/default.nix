@@ -29,6 +29,14 @@
           gaming = {
             enable = true;
             cardgames = true;
+            emulators.devices = [
+              "nes" "snes"
+              "gb" "gbc" "gba"
+              "nds" "3ds"
+              "gamecube" "wii" "switch"
+              "ps1" "ps2" "ps3" "psp"
+              "saturn"
+            ];
           };
           media.enable = true;
         };
