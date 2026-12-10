@@ -1,6 +1,22 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<opml version="1.1">
-<head><title>subscriptions</title></head>
-<body>
-</body>
-</opml>
+ <opml version="1.1">
+ <head><title>subscriptions</title></head>
+ <body>
++  <outline text="Essays">
++    <outline type="rss" text="Jake Steinberg" xmlUrl="https://jakesteinberg.substack.com/feed" htmlUrl=""/>
++    <outline type="rss" text="Mental Hellth" xmlUrl="https://mentalhellth.xyz/feed" htmlUrl=""/>
++  </outline>
++  <outline text="Subscriptions">
++    <outline type="rss" text="Gameoverse" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=PLHovnlOusNLjUykpV3X-hI45o6n4haPGW" htmlUrl=""/>
++    <outline type="rss" text="Gaslight District" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=PLHovnlOusNLh-GwfwRFMZ4oz5BC-t9XN-" htmlUrl=""/>
++    <outline type="rss" text="Knights of Guinevere" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=PLHovnlOusNLhr7ttEReJUuC3QPHoohqZn" htmlUrl=""/>
++  </outline>
++  <outline text="YT">
++    <outline type="rss" text="3BSkyen" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFq0VrspnmTkvRkbzEM5mXdA" htmlUrl=""/>
++    <outline type="rss" text="CandyBBug" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFe8bOr5movgS2OzowrwpfAw" htmlUrl=""/>
++    <outline type="rss" text="Jackdaw" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFvhjLch7MMc9O8toGFW0hSg" htmlUrl=""/>
++    <outline type="rss" text="Maddie&#39;s Maxis" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFtf50whP3x9WqM5w4lBz0QA" htmlUrl=""/>
++    <outline type="rss" text="NoBoilerplate" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFUMwY9iS8oMyWDYIe6_RmoA" htmlUrl=""/>
++    <outline type="rss" text="SWE" xmlUrl="https://www.youtube.com/feeds/videos.xml?playlist_id=UULFE_hjYd8HzRTVVXEr7jjHng" htmlUrl=""/>
++  </outline>
+ </body>
+ </opml>
